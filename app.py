@@ -125,8 +125,7 @@ def fmt(x: Any) -> str:
 # ------------------------------------------------------------------ layout
 st.title("🧠 Marketing Brain — Ad-Ops Agent")
 st.caption(
-    "Shared memory + a semi-autonomous ad-ops agent with human-approval gating. "
-    "Mirrors Nas.com's product pattern."
+    "Shared memory + a semi-autonomous ad-ops agent with human-approval gating."
 )
 
 with st.sidebar:

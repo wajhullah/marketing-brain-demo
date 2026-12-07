@@ -1,0 +1,5 @@
+[theme]
+# Streamlit's default primary button is red (a "danger" color), which makes the
+# "Approve" button read as risky while "Reject" stays neutral — inverted
+# semantics for a demo. Make primary green so Approve reads as positive.
+primaryColor = "#1a7f37"

@@ -1,10 +1,10 @@
 # 🧠 Marketing Brain — Ad-Ops Agent Demo
 
-A small, runnable demo that mirrors **Nas.com's product**: a shared *Marketing
-Brain* (structured memory every agent and the UI can read from and write to)
-plus a **semi-autonomous ad-ops agent** that detects a budget leak, *proposes* a
-fix to a human, *waits* for approval, and only then *executes* the change and
-writes the decision back to shared memory.
+A small, runnable demo of a shared *Marketing Brain* (structured memory every
+agent and the UI can read from and write to) plus a **semi-autonomous ad-ops
+agent** that detects a budget leak, *proposes* a fix to a human, *waits* for
+approval, and only then *executes* the change and writes the decision back to
+shared memory.
 
 No real ad-platform credentials, no cloud services. Everything runs locally:
 LangGraph (orchestration), Streamlit (UI), SQLite (memory + trace log).
@@ -44,6 +44,23 @@ rejection without executing anything. The trace log tab shows the full run.
 > analysis and the proposal and is handed the *read* tools for real
 > function-calling. Set `OPENAI_BASE_URL` to point at any OpenAI-compatible
 > server (local/RunPod vLLM, Ollama, …) and `OPENAI_MODEL` to its model name.
+
+### LLM mode
+
+To have the LLM do real function-calling (read tools) and produce the structured
+proposal, create `.env` with:
+
+```ini
+OPENAI_API_KEY=***
+OPENAI_MODEL=deepseek-flash
+OPENAI_BASE_URL=https://api.deepseek.com/v1
+```
+
+`OPENAI_BASE_URL` / `OPENAI_MODEL` are arbitrary — any OpenAI-compatible endpoint
+works (OpenAI, DeepSeek, a local/RunPod vLLM, Ollama, …). This is **verified
+against DeepSeek `deepseek-flash`**: the agent calls the read tools itself and
+the proposal comes back as a parsed `Proposal` object — see `python llm_test.py`.
+Without a key the demo falls back to the deterministic path automatically.
 
 ---
 
@@ -107,7 +124,9 @@ the *write* tools and `record` writes the outcome to the Brain; on **reject**,
 
 ---
 
-## How this maps to the role
+## How this maps to a forward-deployed AI full-stack engineer role
+
+**Built as a portfolio demo for a forward-deployed AI full-stack engineer role.**
 
 | Role requirement | Where it lives | How it's shown |
 |---|---|---|
@@ -128,4 +147,10 @@ agents, vector recall) are out of scope for v1.
 
 ```bash
 python smoke_test.py        # offline; exercises approve + reject + trace
+python llm_test.py          # LLM path vs DeepSeek (needs .env with a key)
 ```
+
+## Recording a demo video
+
+See [RECORDING.md](RECORDING.md) for a step-by-step checklist to capture a clean
+~45–55s LLM-mode screen recording of the full product loop.

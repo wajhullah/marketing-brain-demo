@@ -1,6 +1,6 @@
 """Marketing Brain — shared, structured, queryable memory over SQLite.
 
-This is the "shared memory" half of the Nas.com-style product: a store that any
+This is the "shared memory" half of the product: a store that any
 agent (and the UI) can read from and write to, so that context and decisions
 persist across runs instead of living in a single prompt.
 
@@ -24,9 +24,9 @@ from typing import Any
 # Durable business context the demo seeds on first run. The agent reads
 # ``kpis.target_roas`` out of this to decide whether a campaign is leaking.
 DEFAULT_CONTEXT = {
-    "brand": "NasDemo — a fictional subscription-commerce brand. The shared "
-             "Marketing Brain mirrors Nas.com's product: one memory that every "
-             "agent and the ops UI read from and write to.",
+    "brand": "Acme Commerce — a fictional subscription-commerce brand. The shared "
+             "Marketing Brain is one memory every agent and the ops UI read from "
+             "and write to.",
     "voice": "Clear, confident, benefit-led. No hype.",
     "goals": [
         "Grow new-customer conversions while protecting blended ROAS.",
