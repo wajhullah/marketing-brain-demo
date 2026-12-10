@@ -11,6 +11,14 @@ LangGraph (orchestration), Streamlit (UI), SQLite (memory + trace log).
 
 ---
 
+## 🎥 Demo (45 seconds)
+
+<video src="demo-loop.mp4" controls width="720"></video>
+
+The full loop: detect a budget leak → propose a reallocation → pause for human
+approval → execute → write the decision back to the Brain. If the inline player
+doesn't load, [open the video directly](demo-loop.mp4).
+
 ## Run guide
 
 Requires **Python 3.11+**.

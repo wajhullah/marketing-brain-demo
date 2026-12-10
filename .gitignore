@@ -5,7 +5,6 @@ venv/
 .env
 data/
 *.db
-*.mp4
 *.webm
 *.png
 .DS_Store
